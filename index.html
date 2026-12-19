@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legends of the Game</title>
+<meta name="description" content="A tribute to the greatest football players of all time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f; --bg2:#0e1220; --card:#121830; --line:#232b4a;
+  --text:#eef1fb; --muted:#9aa3c4; --gold:#f5c542; --gold2:#ff9d2e; --green:#22d17b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.04em;font-weight:400}
+a{color:inherit;text-decoration:none}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 6vw;background:rgba(7,9,15,.7);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:"Bebas Neue";font-size:26px;letter-spacing:.08em}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+nav ul a:hover{color:var(--gold)}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 6vw 80px;position:relative;
+  background:
+   radial-gradient(900px 500px at 50% 0%,rgba(245,197,66,.18),transparent 60%),
+   radial-gradient(700px 400px at 90% 90%,rgba(34,209,123,.12),transparent 60%),
+   var(--bg)}
+.pitch{position:absolute;inset:0;opacity:.07;pointer-events:none}
+.badge{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:99px;font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(64px,13vw,180px);line-height:.9}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;margin:24px auto 36px;color:var(--muted);font-size:18px}
+.btn{display:inline-block;padding:14px 32px;border-radius:99px;font-weight:600;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1300;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(245,197,66,.3)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--text);margin-left:12px}
+.btn.ghost:hover{border-color:var(--gold);box-shadow:none}
+
+/* stats band */
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:40px 6vw;background:var(--bg2);border-block:1px solid var(--line);text-align:center}
+.band b{display:block;font-family:"Bebas Neue";font-size:54px;color:var(--gold);line-height:1}
+.band span{color:var(--muted);font-size:14px}
+
+/* section */
+section{padding:100px 6vw}
+.head{text-align:center;margin-bottom:56px}
+.head h2{font-size:clamp(40px,6vw,72px)}
+.head p{color:var(--muted)}
+
+/* filters */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 20px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px;transition:.2s}
+.filters button:hover,.filters button.on{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;max-width:1300px;margin:auto}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.35s;cursor:pointer}
+.card:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 0 1px rgba(245,197,66,.3)}
+.photo{position:relative;aspect-ratio:4/4.4;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:end center;overflow:hidden}
+.photo .num{position:absolute;top:-10px;left:12px;font-family:"Bebas Neue";font-size:150px;line-height:1;color:rgba(255,255,255,.14)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.photo svg{width:78%;opacity:.92;transition:.4s}
+.card:hover .photo svg{transform:scale(1.06)}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--card))}
+.info{padding:6px 22px 24px;position:relative;z-index:2;margin-top:-26px}
+.info small{color:var(--gold);letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.info h3{font-size:34px;line-height:1.05;margin:2px 0 4px}
+.info p{color:var(--muted);font-size:14px}
+.tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.tags span.g{color:var(--gold);border-color:rgba(245,197,66,.4)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;place-items:center;z-index:50;padding:20px}
+.modal.open{display:grid}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:520px;width:100%;padding:36px;position:relative;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.box h3{font-size:48px;color:var(--gold)}
+.box .meta{color:var(--muted);margin-bottom:16px}
+.box ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.box li{padding:12px 16px;background:rgba(255,255,255,.04);border-radius:12px;border-left:3px solid var(--gold)}
+.x{position:absolute;top:16px;right:20px;background:none;border:none;color:var(--muted);font-size:30px;cursor:pointer}
+
+/* about + footer */
+.about{background:var(--bg2);border-block:1px solid var(--line);text-align:center}
+.about p{max-width:680px;margin:0 auto;color:var(--muted);font-size:18px}
+footer{padding:40px 6vw;text-align:center;color:var(--muted);font-size:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:.7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:700px){nav ul{display:none}.btn.ghost{margin:12px 0 0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">LEGENDS<span>.</span></a>
+  <ul><li><a href="#players">Players</a></li><li><a href="#about">About</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="pitch" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="2">
+    <rect x="20" y="20" width="760" height="460"/><line x1="400" y1="20" x2="400" y2="480"/>
+    <circle cx="400" cy="250" r="70"/><rect x="20" y="150" width="120" height="200"/><rect x="660" y="150" width="120" height="200"/>
+  </svg>
+  <div style="position:relative">
+    <div class="badge">The beautiful game</div>
+    <h1>LEGENDS<br><em>OF THE GAME</em></h1>
+    <p>A tribute to the players who changed football forever: their goals, their trophies, their magic.</p>
+    <a class="btn" href="#players">Meet the legends</a>
+    <a class="btn ghost" href="#about">About</a>
+  </div>
+</header>
+
+<div class="band">
+  <div class="rv"><b data-n="6">0</b><span>Legends featured</span></div>
+  <div class="rv"><b data-n="8">0</b><span>Ballon d'Or wins (Messi)</span></div>
+  <div class="rv"><b data-n="3">0</b><span>World Cups won (Pelé)</span></div>
+  <div class="rv"><b data-n="4">0</b><span>Countries represented</span></div>
+</div>
+
+<section id="players">
+  <div class="head rv"><h2>The Hall of Fame</h2><p>Tap any card to see their story.</p></div>
+  <div class="filters rv" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="head rv"><h2>Why they matter</h2></div>
+  <p class="rv">Every era has players who make the whole world stop and watch. This site celebrates six of them: the dribblers, the playmakers and the goalscorers who set the standard for everyone after them.</p>
+</section>
+
+<footer>Made with love for football · Edit this page to add your own legends</footer>
+
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+
+<script>
+/* To use a real photo: put your own image in an "images" folder named like the "img" value below.
+   If the file is missing, a stylish silhouette is shown instead. */
+const players=[
+ {name:"Pelé",num:10,country:"Brazil",pos:"Forward",img:"images/pele.jpg",c1:"#0a7d3b",c2:"#f5c542",
+  tags:["3 World Cups","Icon"],bio:"The only player to win three World Cups, and a global ambassador for the sport.",
+  facts:["World Cup winner: 1958, 1962, 1970","Brazil's all-time great","Known worldwide as 'O Rei', the King"]},
+ {name:"Diego Maradona",num:10,country:"Argentina",pos:"Attacking midfielder",img:"images/maradona.jpg",c1:"#2a8fd6",c2:"#e8f2ff",
+  tags:["World Cup 1986","Genius"],bio:"A magician with the ball who carried Argentina to glory in 1986.",
+  facts:["World Cup winner: 1986","Led Napoli to league titles","Famous for his dribbling and vision"]},
+ {name:"Johan Cruyff",num:14,country:"Netherlands",pos:"Forward",img:"images/cruyff.jpg",c1:"#ff6a00",c2:"#7a2e00",
+  tags:["3 Ballons d'Or","Visionary"],bio:"The face of Total Football and one of the most influential thinkers the game has had.",
+  facts:["Ballon d'Or: 1971, 1973, 1974","World Cup finalist: 1974","Shaped modern Barcelona's style"]},
+ {name:"Zinedine Zidane",num:10,country:"France",pos:"Midfielder",img:"images/zidane.jpg",c1:"#0b2a8f",c2:"#5b7bff",
+  tags:["World Cup 1998","Elegance"],bio:"Graceful, calm and decisive on the biggest stages.",
+  facts:["World Cup winner: 1998","Ballon d'Or: 1998","European champion: 2000"]},
+ {name:"Cristiano Ronaldo",num:7,country:"Portugal",pos:"Forward",img:"images/ronaldo.jpg",c1:"#a1001f",c2:"#0a7d3b",
+  tags:["5 Ballons d'Or","Goal machine"],bio:"A relentless scorer who won trophies in England, Spain and Italy.",
+  facts:["5 Ballon d'Or awards","European champion with Portugal: 2016","Champions League winner multiple times"]},
+ {name:"Lionel Messi",num:10,country:"Argentina",pos:"Forward",img:"images/messi.jpg",c1:"#74acdf",c2:"#1b3a6b",
+  tags:["8 Ballons d'Or","World Cup 2022"],bio:"A playmaker and scorer in one, who finally lifted the World Cup in 2022.",
+  facts:["Record 8 Ballon d'Or awards","World Cup winner: 2022","Spent most of his prime at Barcelona"]}
+];
+
+const sil=`<svg viewBox="0 0 200 220" fill="rgba(0,0,0,.55)"><circle cx="100" cy="62" r="34"/><path d="M20 220c0-62 36-98 80-98s80 36 80 98z"/></svg>`;
+const grid=document.getElementById('grid'), filters=document.getElementById('filters');
+const modal=document.getElementById('modal'), box=document.getElementById('box');
+const countries=["All",...new Set(players.map(p=>p.country))];
+let current="All";
+
+function render(){
+  grid.innerHTML=players.filter(p=>current==="All"||p.country===current).map((p,i)=>`
+   <article class="card rv" data-i="${players.indexOf(p)}">
+     <div class="photo" style="--c1:${p.c1};--c2:${p.c2}">
+       <div class="num">${p.num}</div>${sil}
+       <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">
+     </div>
+     <div class="info"><small>${p.country} · ${p.pos}</small><h3>${p.name}</h3><p>${p.bio}</p>
+       <div class="tags">${p.tags.map((t,k)=>`<span class="${k?'':'g'}">${t}</span>`).join('')}</div></div>
+   </article>`).join('');
+  observe();
+}
+filters.innerHTML=countries.map(c=>`<button class="${c==='All'?'on':''}" data-c="${c}">${c}</button>`).join('');
+filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  current=b.dataset.c;[...filters.children].forEach(x=>x.classList.toggle('on',x===b));render();};
+grid.onclick=e=>{const c=e.target.closest('.card');if(!c)return;const p=players[c.dataset.i];
+  box.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${p.name}</h3>
+   <div class="meta">#${p.num} · ${p.country} · ${p.pos}</div><p>${p.bio}</p>
+   <ul>${p.facts.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+  modal.classList.add('open');};
+modal.onclick=e=>{if(e.target===modal||e.target.classList.contains('x'))modal.classList.remove('open');};
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  const n=e.target.querySelector('[data-n]');if(n)count(n);}}),{threshold:.15});
+function observe(){document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));}
+function count(el){const t=+el.dataset.n;let v=0;const s=setInterval(()=>{v++;el.textContent=v;if(v>=t)clearInterval(s);},1000/Math.max(t,8));}
+render();
+</script>
+</body>
+</html>
